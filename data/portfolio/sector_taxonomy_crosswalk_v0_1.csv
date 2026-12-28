@@ -1,0 +1,28 @@
+original_category,harmonised_category,mapping_status,mapping_rationale,requires_review
+Business Services,Business Services,Retained,Retain original provider or portfolio classification,False
+Cash,Cash,Retained,Retain original provider or portfolio classification,False
+Cash and/or Derivatives,Cash and/or Derivatives,Retained,Retain original provider or portfolio classification,False
+Communication Services,Communication Services,Direct or canonical,Canonical label,False
+Consumer Cyclicals,Consumer Discretionary,Provisional,Provisional provider taxonomy mapping,True
+Consumer Discretionary,Consumer Discretionary,Direct or canonical,Canonical label,False
+Consumer Non-Cyclicals,Consumer Staples,Provisional,Provisional provider taxonomy mapping,True
+Consumer Services,Consumer Services,Retained,Retain original provider or portfolio classification,False
+Consumer Staples,Consumer Staples,Direct or canonical,Canonical label,False
+Energy,Energy,Retained,Retain original provider or portfolio classification,False
+Finance,Financials,Direct or canonical,Direct terminology harmonisation,False
+Financials,Financials,Direct or canonical,Canonical label,False
+Financials - Vehicle Leasing,Financials,Provisional,Provisional issuer-industry mapping,True
+Health Care,Health Care,Direct or canonical,Canonical label,False
+Healthcare,Health Care,Direct or canonical,Direct terminology harmonisation,False
+Industrials,Industrials,Retained,Retain original provider or portfolio classification,False
+Information Technology,Information Technology,Direct or canonical,Canonical label,False
+Materials,Materials,Direct or canonical,Canonical label,False
+Non-Corporate,Non-Corporate,Retained,Retain original provider or portfolio classification,False
+Non-Energy Materials,Materials,Provisional,Provisional provider taxonomy mapping,True
+Other,Other,Retained,Retain original provider or portfolio classification,False
+Real Estate,Real Estate,Retained,Retain original provider or portfolio classification,False
+Sovereign,Sovereign,Retained,Retain original provider or portfolio classification,False
+Technology,Information Technology,Provisional,Provisional broad taxonomy mapping,True
+Telecommunication,Communication Services,Provisional,Provisional provider taxonomy mapping,True
+Unassigned,Unassigned,Retained,Retain original provider or portfolio classification,False
+Utilities,Utilities,Retained,Retain original provider or portfolio classification,False

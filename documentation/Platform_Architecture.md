@@ -109,3 +109,29 @@ Every model output should record:
 - Validation results and exceptions.
 - Reviewer/approval status where applicable.
 - Known limitations and intended use.
+
+
+## H. Interactive dashboard presentation layer (v0.3 prototype)
+
+The Streamlit application under `dashboard/` is the primary user interface
+prototype. Its current presentation uses custom HTML and CSS rendered through
+Streamlit components. Plotly integration remains a potential enhancement and is
+not yet implemented. The interface should call the existing Python calculation
+modules rather than reimplement portfolio mathematics inside presentation code.
+
+The dashboard must distinguish:
+- calculated outputs supported by the current sample and Python modules;
+- user-entered scenario assumptions;
+- unavailable metrics for which required source data is not present; and
+- roadmap capabilities that have not yet been implemented.
+
+The current synthetic sample contains two instruments and seven observations.
+It is not suitable for robust statistical risk estimation. Geographic exposure,
+issuer look-through, holdings concentration, liquidity and FX analytics require
+additional classified holdings and market data. Fixed-income portfolio
+analytics require a reconciled bond-position schedule. The Efficient Frontier
+must not be presented as available until the optimisation engine is implemented
+and tested.
+
+The Excel/VBA workbook remains a supplementary reporting artefact. It is not
+the primary interactive interface.

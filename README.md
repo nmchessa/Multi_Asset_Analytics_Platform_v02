@@ -1,97 +1,112 @@
 # Multi-Asset & Private Markets Investment Analytics Platform
 
-**A Python, R, VBA and Excel-based investment analytics project covering portfolio risk, fixed-income analysis, stress testing and independent model validation.**
+**Project:** Multi-Asset & Private Markets Investment Analytics Platform
+**Published baseline:** v0.2
+**Current development target:** v0.3 — Consolidated Portfolio Analytics
+**Status:** Research and demonstration software
 
-| Project status | Current release | Validation |
+---
+
+## 1. Project vision
+
+The Multi-Asset & Private Markets Investment Analytics Platform is a modular research and demonstration project exploring portfolio analytics, investment risk, fixed-income analysis, portfolio construction and private-market investment monitoring.
+
+The long-term objective is to develop a consolidated analytical environment supporting:
+
+- **Public markets and UCITS:** portfolio construction, performance measurement, market risk, liquidity, investment restrictions and reporting.
+- **Treasury and fixed income:** cash and liquidity analysis, bond risk, interest-rate sensitivity, credit exposure and portfolio monitoring.
+- **Alternative investments and AIFs:** private equity, private debt, real estate and infrastructure investment analysis.
+- **Investment lifecycle analysis:** acquisition and underwriting, portfolio monitoring, value creation, valuation and disposal.
+
+The platform is being developed incrementally. This README distinguishes functionality implemented and tested in the published baseline from current development and approved future roadmap items. Roadmap inclusion does not imply that a capability is already available.
+
+## 2. Release status at a glance
+
+| Release / workstream | Status | Description |
 |---|---|---|
-| Working analytical prototype | v0.2.0 | 73 tests passed |
-| Research and demonstration software | Public GitHub pre-release | 10/10 Python–R checks passed |
+| v0.2 — Analytical foundation | Published | Python analytics, selected R validation, automated tests and Excel/VBA reporting |
+| v0.3 — Consolidated Portfolio Analytics | In development | Institutional dashboard and integration of the €500,000 portfolio alternatives |
+| v0.4 — Advanced Public-Markets Analytics | Planned | Advanced risk, optimisation, simulation, attribution and automated daily data refresh |
+| v0.5 — Private-Markets Analytics | Planned | Private-equity, private-debt, fund cash-flow, valuation and investment lifecycle analytics |
+| v0.6 — Institutional & AIFM Analytics | Planned | Expanded fund-level risk, governance, data lineage and reporting support |
+| Longer-term objective | Strategic direction | Consolidated public- and private-market investment analytics |
 
-## Project Overview
+### Current v0.3 data status
 
-This project aims to develop a modular Multi-Asset Investment Management & Analytics Platform connecting traditional public-market portfolio analytics with alternative-investment and private-markets analysis.
+The v0.3 workstream is connecting the existing analytics engine to a new institutional-style dashboard and a defined €500,000 portfolio.
 
-The initial release establishes a working analytical foundation through Python-based portfolio calculations, risk attribution, stress testing and fixed-income analysis, supported by independent R validation, automated tests and Excel reporting.
+The current market-data collection has successfully downloaded historical adjusted-price series for five ETFs from Yahoo Finance through `yfinance`. The files have passed the current structural validation checks. This is not yet a complete consolidated portfolio dataset:
 
-The longer-term architecture is intended to support two complementary investment environments:
+- The five downloaded ETF histories require ongoing source and numerical quality review.
+- A potentially erroneous iShares Automation & Robotics observation dated 24 October 2025 is documented as an outstanding data-quality exception and is not approved for unqualified use.
+- The BNP Paribas Easy ECPI Global ESG Infrastructure listing/ticker mapping remains unresolved.
+- Bond price/total-return histories and the cash-return assumption have not yet been integrated.
+- The two portfolio alternatives have not yet been fully reconciled to all dashboard calculations.
 
-- **Public markets (UCITS):** portfolio construction, performance measurement, market risk, liquidity and investment restrictions.
-- **Alternative investments (AIFs):** private equity, private debt, real estate and infrastructure investment analysis, monitoring and performance measurement.
+Accordingly, the five-ETF data collection must not be represented as complete historical coverage for the full €500,000 portfolio.
 
-The current release is a working analytical prototype. Advanced portfolio optimisation, the Efficient Frontier and private-markets analytics remain planned development capabilities.
+## 3. Product objectives and portfolio demonstration
 
-The intended architecture will support the investment lifecycle, from acquisition and portfolio construction through ongoing monitoring, risk management and value creation, to disposal and exit. These represent planned objectives rather than functionality already implemented in the current prototype.
+The current portfolio integration work uses two selectable alternatives, each representing a notional consolidated portfolio of €500,000.
 
-## Table of Contents
+| Asset class | Intermediate 25 | Defensive 30 |
+|---|---:|---:|
+| Equities | €356,250 (71.25%) | €332,500 (66.50%) |
+| Bonds | €118,750 (23.75%) | €142,500 (28.50%) |
+| Cash reserve | €25,000 (5.00%) | €25,000 (5.00%) |
+| **Total** | **€500,000 (100%)** | **€500,000 (100%)** |
 
-1. [Technology Stack](#technology-stack)
-2. [Implemented Functionality](#v020-implemented-functionality)
-3. [Independent Python–R Model Validation](#independent-pythonr-model-validation)
-4. [Excel and VBA](#excel-and-vba)
-5. [Testing](#testing)
-6. [Quick Start](#quick-start)
-7. [R Validation](#r-validation)
-8. [Sample Data and Interpretation](#sample-data-and-interpretation)
-9. [Methodological Conventions and Limitations](#methodological-conventions-and-limitations)
-10. [Repository Structure](#repository-structure)
-11. [Demonstration and Technical Review](#demonstration-and-technical-review)
-12. [Development Roadmap](#development-roadmap)
-13. [Responsible Use](#responsible-use)
+The target holdings structure is five ETFs, six bonds and cash. The portfolio instrument register is the working source for the intended holdings, identifiers and scenario allocations. Individual instrument identifiers, market-data availability and security terms must be verified before they are used in calculations.
 
-## Technology Stack
+The two alternatives are intended to be selectable scenarios in the dashboard. Selecting a scenario should update all dependent allocations, performance series, risk measures, stress results and visualisations. This behaviour is a v0.3 acceptance requirement; it must not be claimed as complete until implemented and tested.
 
-| Technology | Purpose |
+## 4. Technology stack
+
+| Technology | Intended role |
 |---|---|
-| Python | Portfolio analytics, risk calculations, stress testing and fixed-income analysis |
-| R | Independent statistical and portfolio data validation |
-| VBA | Excel dashboard refresh and presentation automation |
-| Microsoft Excel | Financial reporting and dashboard visualisation |
-| Pytest | Automated testing and software validation |
-| Openpyxl | Excel workbook generation and reporting |
+| Python | Portfolio analytics, risk calculations, data processing, stress testing and fixed-income analysis |
+| R | Independent statistical and portfolio-model validation |
+| VBA | Excel presentation-layer refresh and automation |
+| Microsoft Excel | Supplementary reporting and dashboard workbook |
+| pytest | Automated software and calculation tests |
+| pandas / NumPy | Data processing and numerical calculations |
+| openpyxl | Excel workbook generation and reporting |
+| Streamlit | Interactive dashboard interface |
+| Plotly | Interactive charts and analytical visualisations |
 
-The platform uses a modular architecture to separate financial calculations, validation, reporting and presentation.
+The architecture separates financial calculations, data processing, validation, reporting and presentation. Python is the primary calculation environment; R provides an independent implementation for selected validation checks. VBA is limited to Excel presentation and automation rather than being the primary calculation engine.
 
-## v0.2.0: Implemented Functionality
+## 5. v0.2 — Published analytical foundation
 
-The current release establishes the initial analytical foundation of the platform.
+The published v0.2 baseline contains a working Python-based portfolio analytics prototype, an independent R validation workflow, automated tests and an Excel/VBA reporting deliverable.
 
-### Python Analytics
+### 5.1 Python analytics implemented
 
-Implemented functionality includes:
+The v0.2 codebase includes:
 
 - Price-panel and portfolio-weight validation.
 - Periodic simple returns and per-instrument performance metrics.
 - Constant-weight, daily-rebalanced portfolio return series.
-- Annualised portfolio risk summaries, including historical Value at Risk (VaR), Expected Shortfall and maximum drawdown.
+- Annualised portfolio risk summaries, including historical VaR, Expected Shortfall and maximum drawdown.
 - Annualised covariance and correlation matrices.
 - Portfolio volatility, marginal and component risk attribution, and diversification analysis.
 - Scenario-based portfolio stress testing and asset-level stress attribution.
 - Fixed-income duration/convexity price-change approximations, DV01 and illustrative bond-portfolio stress calculations.
-- Excel reporting and export functions.
+- Excel reporting/export functions.
 
-### Independent Python–R Model Validation
+### 5.2 Independent Python–R model validation
 
-The platform includes an independent Python–R validation workflow for selected portfolio risk calculations.
+The project includes an independent Python–R validation workflow for selected portfolio risk calculations.
 
 The R implementation independently calculates:
 
 - Annualised sample volatility.
 - Pearson correlation matrix.
-- Annualised covariance matrix, using 252 trading days.
+- Annualised covariance matrix using 252 trading days.
 
-The validation script performs data-quality checks and exports machine-readable results to CSV.
+The validation workflow exports machine-readable results to CSV. The Python reconciliation engine imports those results, independently recalculates corresponding metrics, compares volatility, correlation and covariance, calculates absolute differences, applies a configurable numerical tolerance and identifies incomplete or invalid results.
 
-The Python reconciliation engine then:
-
-- Imports the R-generated results.
-- Recalculates the corresponding metrics independently in Python.
-- Compares volatility, correlation and covariance values.
-- Calculates absolute numerical differences.
-- Applies a configurable numerical tolerance.
-- Identifies missing, duplicated or unsupported results.
-- Rejects invalid numerical values and incomplete reconciliation output.
-
-**Verified reconciliation result — 28 December 2026**
+**Recorded reconciliation result — 28 December 2026**
 
 | Metric | Comparisons | Result |
 |---|---:|---|
@@ -100,279 +115,143 @@ The Python reconciliation engine then:
 | Annualised covariance | 4 | 4 PASS |
 | **Total** | **10** | **10 PASS** |
 
-The actual R-exported CSV was reconciled against Python calculations. All ten comparisons passed within the configured tolerance of 1e-8. The largest observed absolute difference was approximately 5.0 × 10⁻¹⁶.
+All ten recorded comparisons passed within the configured tolerance of `1e-8`. The largest recorded absolute difference was approximately `5.0 × 10⁻¹⁶`.
 
-The automated Python test suite also passed: **73 tests**.
+The recorded automated Python test suite result was **73 tests passed**.
 
-**Limitations:** This demonstrates numerical agreement for the tested calculations and dataset; it does not establish statistical reliability, validate every portfolio calculation or constitute independent model approval. The illustrative dataset contains only seven observations across two assets.
+These results demonstrate numerical agreement for the tested calculations and dataset. They do not establish statistical reliability, validate every portfolio calculation or constitute independent model approval. The illustrative validation dataset contains seven observations across two assets.
 
-### Excel and VBA
+### 5.3 Excel and VBA
 
-The release includes:
+The v0.2 reporting workbook contains five worksheets:
 
-- A five-worksheet Excel reporting workbook:
-  - Dashboard
-  - Portfolio_Risk
-  - Stress_Testing
-  - Fixed_Income
-  - Data_Inputs
-- VBA automation limited to presentation-layer refresh tasks.
-- Python as the source of portfolio and risk calculations.
+- `Dashboard`
+- `Portfolio_Risk`
+- `Stress_Testing`
+- `Fixed_Income`
+- `Data_Inputs`
 
-The maintained VBA source is available under `VBA/dashboard/RefreshDashboard.bas`. The Excel workbook also contains the embedded VBA project, which was tested in Excel.
+VBA is used for presentation-layer refresh tasks. Core financial calculations remain in Python. The maintained VBA source is:
 
+`VBA/dashboard/RefreshDashboard.bas`
 
-## Testing
+Import this source into the workbook's VBA project if the embedded workbook module is not current.
 
-The project includes pytest-based automated unit and validation tests under `tests/`.
+### 5.4 Testing
 
-The suite covers:
+Pytest-based automated unit and validation tests are included under `tests/`. Tests establish software behaviour for the tested cases; they do not establish the statistical reliability of illustrative sample outputs or production model approval.
 
-- Portfolio calculations and validation.
-- Covariance and risk calculations.
-- Fixed-income stress calculations.
-- Model reconciliation.
-- Risk attribution.
-- Stress testing.
-- Portfolio risk reporting and validation hardening.
+## 6. v0.3 — Consolidated Portfolio Analytics
 
-Run the test suite from the repository root:
+**Status: In development. This is the immediate delivery priority.**
 
-```bash
-python -m pytest -v
-```
+The v0.3 objective is to deliver a substantially more complete, interactive and demonstrable portfolio analytics dashboard, connected to the existing calculation modules and the two €500,000 portfolio alternatives.
 
-The v0.2.0 release was validated with **73 passing tests**.
+The dashboard is the primary visual showcase. The Excel/VBA workbook remains a supplementary reporting and automation deliverable.
 
-Tests establish software behaviour for the tested cases; they do not establish the statistical reliability of illustrative sample outputs or production model approval.
+### 6.1 Dashboard design requirements
 
-## Quick Start
+The dashboard is intended to follow the approved institutional-style design reference:
 
-**Requirements:** Python 3.10 or later.
+- Deep navy background (`#061B2B`).
+- Navy analytical panels (`#0B263B`).
+- Turquoise (`#20D9BD`) and blue (`#2699E6`) accents.
+- Red risk indicators (`#FF6675`).
+- Navigation sidebar and clear portfolio/scenario selection.
+- Compact, information-dense panels and consistent typography.
 
-From the repository root, create a virtual environment:
+The target layout includes:
 
-```bash
-python -m venv .venv
-```
+1. Header, portfolio identification, version and as-of date.
+2. Navigation sidebar.
+3. Scenario selector and seven KPI cards.
+4. Cumulative performance, asset allocation and geographic diversification.
+5. Key risk metrics, correlation matrix, risk categories and concentration.
+6. Risk contribution, stress testing and fixed-income metrics.
 
-### Windows
+### 6.2 Portfolio and analytics requirements
 
-```powershell
-.venv\Scripts\activate
-python -m pip install -r requirements.txt
-python -m pytest -q
-```
+The v0.3 acceptance scope includes:
 
-### macOS/Linux
+- Intermediate 25 and Defensive 30 as selectable portfolio scenarios.
+- €500,000 consolidated portfolio structure.
+- Five ETF positions, six bond positions and cash, using the approved instrument register.
+- Historical performance and return analytics, subject to validated data coverage.
+- Annualised return and volatility calculations with clearly stated methodology and sample period.
+- Covariance and correlation analysis.
+- Marginal and component risk contribution and diversification analysis.
+- Asset-class allocation and instrument-level exposure.
+- Geographic and issuer look-through where sufficiently reliable holdings data is available.
+- Credit, liquidity, counterparty and concentration risk indicators, with transparent treatment of data limitations.
+- Scenario-based stress testing and asset-level stress attribution.
+- Fixed-income duration, convexity and DV01 analytics based on reconciled bond positions and documented assumptions.
+- Portfolio optimisation and Efficient Frontier exploration, subject to implemented, tested and documented expected-return assumptions, covariance estimates and constraints.
+- Python–R reconciliation for selected calculations where independent validation is applicable.
+- Data-quality reporting, source information, as-of dates and methodology disclosures.
 
-```bash
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pytest -q
-```
+Changing the selected portfolio scenario must update all relevant calculations and visualisations. The dashboard must not mix illustrative figures with actual portfolio results.
 
-### Excel Dashboard
+### 6.3 v0.3 data and interpretation controls
 
-Run the exporter from the repository root:
+- Historical ETF downloads are third-party research data and must be identified by source and as-of date.
+- Historical Yahoo Finance downloads are not a live or streaming market-data feed and are not guaranteed executable prices.
+- Missing observations must not be silently replaced with zero returns. Any permitted treatment must be documented and tested.
+- Potentially erroneous observations must be quarantined or corrected only through a documented, traceable process.
+- The BNP Paribas infrastructure ETF identifier and listing must be reconciled before its prices are used.
+- Bond histories, accrued interest, cash-return assumptions and currency treatment must be documented before consolidated portfolio performance is presented.
+- Where reliable issuer or geographic look-through data is unavailable, the dashboard must show the limitation rather than fabricate exposure.
+- Portfolio outputs must identify the relevant sample period, calculation convention and data coverage.
 
-```bash
-python -m python.reporting.excel_dashboard_export
-```
+### 6.4 v0.3 completion criteria
 
-The exporter writes the workbook under `output/reports/`.
+The release is considered demonstrable when:
 
-Close the workbook in Excel before running the exporter to avoid file-lock errors. The exporter uses `openpyxl`; verify VBA functionality in Excel after any workbook regeneration.
+- Both portfolio alternatives load from the approved instrument register and reconcile to €500,000.
+- The scenario selector updates all dependent dashboard components.
+- Dashboard figures reconcile to the underlying Python calculation outputs.
+- The existing calculation modules are reused where appropriate rather than unnecessarily rebuilt.
+- Data sources, missing data, exceptions and calculation assumptions are documented.
+- Relevant automated tests pass and material calculations have independent checks where appropriate.
+- The dashboard matches the approved visual design closely enough to serve as the principal project showcase.
+- README, methodology documentation, release notes and screenshots accurately describe the delivered functionality.
 
-## R Validation
+## 7. Development roadmap
 
-R is an optional dependency for the independent validation workflow.
+All items below are planned unless explicitly identified as implemented in the release sections above.
 
-From the repository root, run:
+### v0.4 — Advanced Public-Markets Analytics
 
-```bash
-Rscript R/model_validation/portfolio_validation.R data/sample/illustrative_returns.csv output/reports/r_validation_results.csv
-```
+**Status: Planned**
 
-The optional second argument specifies the destination of the exported validation results. The resulting CSV can be reconciled against Python calculations using `reconcile_python_r_results`.
+Extend public-markets analytics beyond the v0.3 portfolio demonstration:
 
-On Windows, use the full path to `Rscript.exe` if it is not available on `PATH`.
-
-## Sample Data and Interpretation
-
-Files in `data/sample/` are **synthetic/illustrative demonstration data**, not market observations.
-
-The current sample contains only seven return observations. Consequently, historical VaR and Expected Shortfall estimates are not statistically reliable and must not be interpreted as forecasts, calibrated risk limits or evidence of expected future performance.
-
-The annualised arithmetic return shown in the demonstration report is a mechanical annualisation of a very short illustrative sample; it is **not a return forecast**.
-
-The fixed-income sleeve is a separate illustrative example and is not part of the 60/40 portfolio risk series. Do not combine the two notional amounts as though they represented one reconciled portfolio.
-
-### Included Sample Datasets
-
-| File | Purpose |
-|---|---|
-| `illustrative_prices.csv` | Synthetic price observations used for portfolio analytics demonstrations |
-| `illustrative_returns.csv` | Synthetic return observations used for independent Python–R validation |
-
-Both datasets are illustrative and do not represent actual market observations or investment holdings.
-
-## Methodological Conventions and Limitations
-
-The current implementation follows these conventions:
-
-- Simple percentage returns; missing prices are not forward-filled.
-- Constant portfolio weights are applied each observation period (daily rebalancing), rather than buy-and-hold weight drift.
-- Annualisation convention: 252 trading days unless explicitly overridden.
-- Historical VaR and Expected Shortfall are empirical, one-period historical estimates.
-- Bond price sensitivity uses a duration/convexity approximation. The combined rate/spread shock example is simplified and is not a calibrated spread-risk or full repricing model.
-- FX conversion, transaction costs, taxes, accrued interest, cash-flow/YTM pricing, curve/key-rate duration, spread duration, liquidity modelling and derivatives pricing are not implemented.
-- Inputs, units, currencies, sources and as-of dates must be independently checked before any real-world use.
-
-See `documentation/methodologies/Initial_Analytics_Methodology.md` for further detail and `documentation/Platform_Architecture.md` for the longer-term architecture.
-
-## Repository Structure
-
-```text
-Multi_Asset_Analytics_Platform/
-│
-├── data/
-│   └── sample/
-│       ├── illustrative_prices.csv
-│       └── illustrative_returns.csv
-│
-├── documentation/
-│   ├── methodologies/
-│   │   └── Initial_Analytics_Methodology.md
-│   └── Platform_Architecture.md
-│
-├── output/
-│   └── reports/
-│       ├── Multi_Asset_Portfolio_Dashboard_v0_2.xlsm
-│       └── r_validation_results.csv
-│
-├── python/
-│   ├── core/
-│   ├── investment_analytics/
-│   └── reporting/
-│
-├── R/
-│   └── model_validation/
-│       └── portfolio_validation.R
-│
-├── tests/
-│
-├── VBA/
-│   └── dashboard/
-│       └── RefreshDashboard.bas
-│
-├── requirements.txt
-├── .gitignore
-├── .gitattributes
-└── README.md
-```
-
-## Demonstration and Technical Review
-
-The v0.2.0 release provides several complementary ways to inspect the platform.
-
-### Financial Analytics
-
-Review the Python source modules covering portfolio calculations, risk attribution, stress testing and fixed-income analytics.
-
-### Independent Model Validation
-
-Inspect the R validation implementation, exported CSV results and Python reconciliation engine.
-
-### Software Testing
-
-Run the automated test suite using:
-
-```bash
-python -m pytest -v
-```
-
-### Excel Reporting
-
-Open `output/reports/Multi_Asset_Portfolio_Dashboard_v0_2.xlsm` to inspect the Excel reporting environment.
-
-The maintained VBA source is available separately under `VBA/dashboard/RefreshDashboard.bas`.
-
-The current demonstration is based on synthetic sample data. All calculations, assumptions and limitations should be reviewed before interpreting the outputs.
-
-## Development Roadmap
-
-The platform is being developed progressively. The capabilities below describe the intended development direction and must not be interpreted as functionality already available in the current release.
-
-### v0.2.0 — Working Analytical Prototype
-
-**Status: Implemented analytical prototype**
-
-The current release establishes the technical and analytical foundations:
-
-- Python-based portfolio analytics and risk calculations.
-- Portfolio performance, volatility, covariance and correlation analysis.
-- Risk attribution, diversification and scenario-based stress testing.
-- Fixed-income duration, convexity and DV01 analytics.
-- Independent Python–R reconciliation for selected risk calculations.
-- Automated Python test suite.
-- Excel reporting workbook and VBA presentation automation.
-
-The current implementation is a research and demonstration prototype. Its datasets, assumptions and analytical limitations are documented.
-
-### v0.3 — Portfolio Construction and Optimisation
-
-**Status: Planned development**
-
-The next development stage will extend the platform from portfolio measurement to portfolio construction and allocation analysis.
-
-Planned capabilities:
-
-- Equal-weight and constant-weight portfolio construction.
-- Minimum-variance optimisation.
-- Mean–variance optimisation.
-- Maximum Sharpe ratio optimisation.
-- Risk-parity allocation.
-- Efficient Frontier generation and visualisation.
-- Interactive allocation exploration along the Efficient Frontier.
-- Comparison of existing, benchmark and optimised portfolios.
-- Investment constraints, including weight limits and long-only allocations.
-- Target-return and target-volatility portfolio construction.
-- Expanded optimisation tests and independent calculation validation.
-
-The Efficient Frontier will be based on documented expected-return assumptions, covariance estimates and portfolio constraints. Optimised allocations will be presented as analytical outputs, not automatic investment recommendations.
-
-### v0.4 — Advanced Public-Market Analytics
-
-**Status: Planned development**
-
-The public-markets module will be expanded to include:
-
-- Performance attribution by asset class, instrument, sector and geography.
-- Benchmark-relative performance and tracking error.
-- Sharpe, Sortino and information ratios.
+- Monte Carlo portfolio simulations.
+- Advanced portfolio optimisation and allocation constraints.
+- Scenario and sensitivity analysis.
+- Expanded downside-risk analysis, including VaR and CVaR enhancements.
+- Performance attribution by asset class, instrument, sector and geography, subject to data availability.
+- Benchmark-relative performance, tracking error and information ratios.
+- Sharpe and Sortino ratios.
 - Expanded market, credit, liquidity, concentration, FX and interest-rate risk.
-- Herfindahl–Hirschman Index (HHI) concentration analysis.
-- Geographic and sector exposure monitoring.
-- Liquidity analysis and portfolio rebalancing.
 - Backtesting and additional stress scenarios.
-- Improved data ingestion, data quality and reporting controls.
+- Automated daily market-data refresh and improved ingestion controls.
+- Expanded data-quality monitoring, reporting and reproducibility.
 
-### v0.5 and Beyond — Alternative and Private Markets
+Automated daily refresh is distinct from real-time streaming. A licensed real-time market-data feed is a separate integration requiring provider assessment, commercial access and additional controls.
 
-**Status: Planned development — strategic development area**
+### v0.5 — Private-Markets Analytics
 
-A dedicated alternative-investment analytics module will extend the platform into fund-level and investment-level monitoring across private markets.
+**Status: Planned**
+
+Develop dedicated fund-level and investment-level analytical capabilities across private markets.
 
 **Fund performance and monitoring**
-
 - IRR and MOIC.
 - DPI, RVPI and TVPI.
 - Fund-level performance monitoring.
 - Benchmark and vintage-year comparisons, subject to data availability.
 
 **Capital activity and liquidity**
-
 - Commitments and unfunded commitments.
 - Capital calls and distributions.
 - Cash-flow forecasting.
@@ -380,33 +259,57 @@ A dedicated alternative-investment analytics module will extend the platform int
 - Capital deployment and realisation monitoring.
 
 **NAV and valuation analytics**
-
 - NAV bridges and valuation movements.
 - Write-ups and write-downs.
 - Portfolio-company and underlying-investment monitoring.
 - Valuation assumptions and supporting documentation.
 
 **Private equity**
-
 - Acquisition screening and underwriting.
 - Deal-level investment analysis.
+- LBO and transaction modelling.
 - Portfolio-company performance monitoring.
 - Leverage and value-creation analysis.
 - Exit scenarios and realisation analysis.
 
 **Private debt**
-
 - Loan-level exposure and portfolio monitoring.
 - Yield, maturity and repayment analysis.
 - Credit quality and concentration.
 - Covenant monitoring.
 - Default and recovery scenario analysis.
 
-### Longer-Term Objective — Consolidated Multi-Asset Platform
+**Real estate and infrastructure**
+- Asset-level valuation and cash-flow analysis.
+- Income and operating performance monitoring.
+- Financing and leverage analysis.
+- Project and asset lifecycle monitoring.
+- Exit and realisation analysis.
 
-The longer-term objective is to connect public and private-market analytics within a consolidated investment-management framework.
+### v0.6 — Institutional & AIFM Analytics
 
-This may include:
+**Status: Planned**
+
+Extend the platform with institutional monitoring and governance capabilities:
+
+- Fund-level risk and exposure monitoring.
+- Leverage and commitment monitoring.
+- Counterparty-risk analysis.
+- Fund liquidity monitoring and forecasting.
+- Concentration and look-through exposure.
+- AIFM and investment-management reporting support.
+- Regulatory reporting support, subject to separate requirements mapping and validation.
+- Data lineage, audit trails and model governance.
+- Expanded portfolio, fund and management reporting.
+- External system and data-provider integration.
+
+Regulatory reporting support must not be represented as regulatory compliance or an approved reporting system without the necessary implementation, control framework and independent validation.
+
+### Longer-term objective — Consolidated Multi-Asset & Private-Markets Platform
+
+**Status: Strategic direction**
+
+Connect public- and private-market analytics within a consolidated investment-management framework:
 
 - Consolidated public- and private-market exposure analysis.
 - Look-through exposure by issuer, sector and geography.
@@ -414,13 +317,36 @@ This may include:
 - Public/private portfolio construction and allocation analysis.
 - Investment lifecycle analytics covering acquisition, monitoring, value creation and disposal.
 - Expanded model governance, auditability and reproducibility.
+- Integration with appropriate external market-data, fund-data and financial systems.
 
-Public-market optimisation and private-market portfolio construction require different assumptions and methodologies. In particular, private-market valuation frequency, cash-flow timing and illiquidity must be considered before combining private assets with liquid portfolios.
+Public-market optimisation and private-market portfolio construction require different assumptions and methodologies. Private-market valuation frequency, cash-flow timing, capital commitments and illiquidity must be considered before combining private assets with liquid portfolios.
 
-**Roadmap disclaimer:** Planned capabilities are subject to implementation, testing and validation. Their inclusion in this roadmap does not mean they are available in the current release.
+## 8. Data sources and market-data policy
 
-## Responsible Use
+The platform distinguishes between data collection, data refresh and real-time market-data services.
 
-This is a research and demonstration prototype. It has not been approved for production use, regulatory reporting, client reporting, trading, valuation sign-off or investment decisions.
+| Capability | Status |
+|---|---|
+| Synthetic/illustrative sample datasets in v0.2 | Included |
+| Historical ETF price collection for the v0.3 workstream | Downloaded for five ETFs; quality review and portfolio integration remain in progress |
+| Manual historical data download | Available through the current development script, subject to source availability |
+| Automated scheduled daily refresh | Planned for v0.4 |
+| Licensed real-time streaming market data | Longer-term integration; not implemented |
 
-Users are responsible for validating source data, assumptions, calculations and outputs independently.
+Yahoo Finance via `yfinance` is a third-party research-data source. Prices may contain errors, can be revised and are not guaranteed executable prices. Security identifiers and ticker mappings must be checked independently. The source, retrieval date, price field, currency and data limitations should be retained with each dataset.
+
+The current v0.3 ETF collection excludes the BNP Paribas infrastructure holding pending listing verification. Bond and cash histories are not part of that ETF collection.
+
+## 9. Installation and execution
+
+Requirements: Python 3.10 or later.
+
+From the repository root, create and activate a virtual environment.
+
+### Windows
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python -m pytest -q
