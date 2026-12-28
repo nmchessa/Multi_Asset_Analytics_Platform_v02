@@ -1,0 +1,11 @@
+"Metric","Asset_1","Asset_2","Value"
+"Annualised_Volatility","Global_Equity_Illustrative",NA,0.149836088357208
+"Annualised_Volatility","Euro_Govt_Bond_Illustrative",NA,0.0124761002351444
+"Pearson_Correlation","Global_Equity_Illustrative","Global_Equity_Illustrative",1
+"Pearson_Correlation","Euro_Govt_Bond_Illustrative","Global_Equity_Illustrative",-0.609663234175394
+"Pearson_Correlation","Global_Equity_Illustrative","Euro_Govt_Bond_Illustrative",-0.609663234175394
+"Pearson_Correlation","Euro_Govt_Bond_Illustrative","Euro_Govt_Bond_Illustrative",1
+"Annualised_Covariance","Global_Equity_Illustrative","Global_Equity_Illustrative",0.0224508533741892
+"Annualised_Covariance","Euro_Govt_Bond_Illustrative","Global_Equity_Illustrative",-0.00113968619493495
+"Annualised_Covariance","Global_Equity_Illustrative","Euro_Govt_Bond_Illustrative",-0.00113968619493495
+"Annualised_Covariance","Euro_Govt_Bond_Illustrative","Euro_Govt_Bond_Illustrative",0.00015565307707737
