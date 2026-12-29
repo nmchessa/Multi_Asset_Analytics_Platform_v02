@@ -350,3 +350,19 @@ python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m pytest -q
+
+
+## 10. Interactive dashboard — v0.3 preview
+
+The repository now includes the first consolidated-portfolio dashboard candidate at `dashboard/app.py`. It uses the existing portfolio instrument register, exposure register, sector taxonomy crosswalk and bond reference register, and provides five workspaces: Portfolio Overview, Exposure Analytics, Fixed Income, Data Quality, and Performance & Risk.
+
+The dashboard is an analytical preview, not a completed or production-ready risk system. It reconciles the two €500,000 allocation scenarios and presents sourced exposure and reference-data information while explicitly marking full-portfolio performance, statistical risk, and market-based bond valuation metrics as unavailable until the required complete and validated return and valuation inputs are integrated. Provisional classifications and outstanding instrument-data checks remain disclosed in the interface.
+
+Run locally from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+streamlit run dashboard/app.py
+```
+
+The dashboard candidate has passed a Python syntax compilation check. Runtime validation against a fully provisioned environment and the complete project test suite remains required before describing this dashboard as a validated release. The original dashboard design reference remains preserved; this file is a separate v0.3 implementation candidate.
