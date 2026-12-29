@@ -366,3 +366,46 @@ streamlit run dashboard/app.py
 ```
 
 The dashboard candidate has passed a Python syntax compilation check. Runtime validation against a fully provisioned environment and the complete project test suite remains required before describing this dashboard as a validated release. The original dashboard design reference remains preserved; this file is a separate v0.3 implementation candidate.
+
+
+## 11. Development update — 29–30 December 2026
+
+### Completed / published
+
+- Published a separate v0.3 dashboard candidate in `dashboard/app.py`, with supporting run instructions in `dashboard/README.md`.
+- Added five analytical workspaces: Portfolio Overview, Exposure Analytics, Fixed Income, Data Quality, and Performance & Risk.
+- Connected the dashboard candidate to the consolidated portfolio and instrument reference data already present in the repository.
+- Made data-quality exceptions and unavailable analytics visible rather than filling gaps with unsupported estimates. In particular, full-portfolio return/risk statistics and market-based bond valuation measures remain withheld pending complete, validated inputs.
+- Preserved the original dashboard design reference as a separate reference; the v0.3 candidate does not replace it.
+- Confirmed that the public repository is intended to be the clean, employer-facing showcase, while the private repository is intended to retain development history, working material, raw research, backups and continuity records.
+
+The dashboard is a preview implementation. Its publication does not establish runtime validation, full scenario-driven calculation integration, or production approval.
+
+### Immediate next milestone — v0.3 demonstrable release
+
+1. Run the dashboard in the target Windows environment and resolve runtime/dependency issues.
+2. Run the complete Python test suite and the applicable R validation/reconciliation checks against the current repository state.
+3. Reconcile both portfolio scenarios to the approved €500,000 instrument register and confirm that the scenario selector updates every dependent view.
+4. Integrate only validated performance, risk and bond analytics; retain explicit unavailable states for any unresolved inputs.
+5. Check dashboard calculations against the underlying Python outputs, including fixed-income assumptions and data-quality exceptions.
+6. Refresh screenshots, methodology notes and release documentation so an employer can run the dashboard and understand precisely what is implemented versus planned.
+
+### Repository separation and continuity
+
+The intended repository responsibilities are:
+
+- **Public repository:** essential runnable code, approved reference inputs required by the demonstration, tests, methodology, concise release notes and the employer-facing dashboard. Do not publish private working notes, raw research dumps, credentials, temporary files or indiscriminate backups.
+- **Private repository:** complete development record, raw and intermediate datasets, research evidence, temporary working files, backups, superseded versions, recovery material, detailed decision logs and session handover notes.
+
+Migration between repositories must be deliberate and traceable. Preserve original evidence until a duplicate or superseded file has been verified. Do not delete or overwrite the canonical dashboard reference. Do not publish unverified analytical outputs or sensitive/private material.
+
+### Session continuity record
+
+At the end of each work session, update the private development log with:
+- last verified commit and working branch for each repository;
+- files added, changed, moved or archived, with reasons;
+- tests and validations actually run, their results and any failures;
+- unresolved data-quality, instrument-mapping and modelling assumptions;
+- next concrete task, prerequisites and relevant source files.
+
+Before starting a task, check this record and the existing files/commits to avoid repeating completed work. This continuity record is maintained in the private repository; this public README contains only the concise project status and public next milestone.
