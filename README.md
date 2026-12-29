@@ -123,7 +123,7 @@ These results demonstrate numerical agreement for the tested calculations and da
 
 ### 5.3 Excel and VBA
 
-The v0.2 reporting workbook contains five worksheets:
+The historical v0.2 Excel/VBA reporting workbook has been moved to the private repository archive; it is not part of the current public demonstration. The maintained VBA source remains public for technical review. The v0.2 workbook contained five worksheets:
 
 - `Dashboard`
 - `Portfolio_Risk`
