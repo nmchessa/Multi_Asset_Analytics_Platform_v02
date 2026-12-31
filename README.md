@@ -409,3 +409,8 @@ At the end of each work session, update the private development log with:
 - next concrete task, prerequisites and relevant source files.
 
 Before starting a task, check this record and the existing files/commits to avoid repeating completed work. This continuity record is maintained in the private repository; this public README contains only the concise project status and public next milestone.
+
+
+## Fixed-income cashflow methodology
+
+The project-level methodology note for contractual payment dates, issuer-specific business-day conventions, clean/dirty prices, accrued interest, coupon reinvestment and principal treatment is available in [Fixed_Income_Cashflow_Methodology.md](documentation/methodologies/Fixed_Income_Cashflow_Methodology.md). This is a research and demonstration methodology note, not a claim of production validation.
