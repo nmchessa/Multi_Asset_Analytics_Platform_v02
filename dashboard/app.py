@@ -593,6 +593,17 @@ elif page == "Performance & Risk":
         "The integrated dataset does not contain a complete validated return history "
         "for all ETFs, bonds and cash."
     )
+    st.markdown('<div class="section-title">Five Principal Risk Areas</div>', unsafe_allow_html=True)
+    risk_framework = pd.DataFrame([
+        ("Market Risk", "Equity and credit-market movements", "Consolidated volatility, VaR, Expected Shortfall and stress loss require an approved return series."),
+        ("Interest Rate Risk", "Yield-curve and rate sensitivity", "Duration, convexity and DV01 require validated bond prices, cashflows and position quantities."),
+        ("Credit & Counterparty Risk", "Issuer quality, spread and default exposure", "Issuer reference data is available; calibrated spread/default loss measures are not."),
+        ("Liquidity Risk", "Ability to liquidate positions under stress", "Stressed liquidation costs and market-depth measures are not calibrated."),
+        ("Concentration & Exposure Risk", "Instrument, issuer, sector, geography and currency", "Exposure analytics are available with explicit coverage and classification qualifications."),
+    ], columns=["Risk Area", "Coverage", "Current public-build treatment"])
+    show_table(risk_framework)
+    st.markdown('<div class="section-title">Benchmark and Return Conventions</div>', unsafe_allow_html=True)
+    st.write("S&P 500 EUR Net Total Return is the sole benchmark. MSCI World is not used. The legacy illustrative two-instrument sample is not substituted for consolidated returns.")
     unavailable = pd.DataFrame(
         [
             ("Cumulative return", "Unavailable"),
