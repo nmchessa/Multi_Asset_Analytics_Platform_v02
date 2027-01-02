@@ -414,3 +414,7 @@ Before starting a task, check this record and the existing files/commits to avoi
 ## Fixed-income cashflow methodology
 
 The project-level methodology note for contractual payment dates, issuer-specific business-day conventions, clean/dirty prices, accrued interest, coupon reinvestment and principal treatment is available in [Fixed_Income_Cashflow_Methodology.md](documentation/methodologies/Fixed_Income_Cashflow_Methodology.md). This is a research and demonstration methodology note, not a claim of production validation.
+
+
+> **Project status — 2 January 2027**  
+> This public repository remains the v0.2 analytical prototype. The AETHEL consolidated-portfolio and dashboard work is continuing in the separate private development repository; it is not included in this public release and is not represented as production-ready. The public baseline and its documented limitations remain unchanged. See [the public development-status note](documentation/development/PROJECT_STATUS_2027-01-02.md).
