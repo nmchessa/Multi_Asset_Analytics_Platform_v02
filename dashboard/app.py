@@ -27,7 +27,7 @@ from python.investment_analytics.portfolio_data import (
 # Page configuration and visual system
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Multi-Asset Investment Analytics Platform | v0.3",
+    page_title="Multi-Asset Investment Analytics Platform | v0.4",
     page_icon="▥",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -158,11 +158,11 @@ def page_header(page, scenario):
           <div>
             <div class="brand-title">Multi-Asset Investment Analytics Platform</div>
             <div class="brand-subtitle">
-              Portfolio Analytics &nbsp;|&nbsp; Risk & Stress Testing &nbsp;|&nbsp;
-              Fixed Income &nbsp;|&nbsp; Private Markets (Roadmap)
+              Portfolio Analytics &nbsp;|&nbsp; Five Risk Areas &nbsp;|&nbsp;
+              Fixed Income &amp; Cashflows &nbsp;|&nbsp; Macro &amp; Data Validation
             </div>
           </div>
-          <div class="version-chip"><b>v0.3 · Analytical Prototype</b><br>
+          <div class="version-chip"><b>v0.4 · Analytical Prototype</b><br>
           Research &amp; Demonstration Use Only</div>
         </div>
         """,
@@ -203,7 +203,7 @@ with st.sidebar:
     )
     st.divider()
     scenario = st.selectbox("PORTFOLIO SCENARIO", list(SCENARIOS), index=0)
-    st.caption("v0.3 · Python · R · VBA")
+    st.caption("v0.4 · Python · R · VBA")
     st.markdown("---")
     st.caption("Research and demonstration software")
 
@@ -230,6 +230,8 @@ pending_count = int(
 )
 
 page_header(page, scenario)
+
+st.info('Public v0.4 research preview · Hypothetical target allocations, not actual client holdings. Acquisition-date modelling convention: 15 December 2026. S&P 500 EUR Net Total Return is the sole benchmark.')
 
 # Seven compact headline indicators, all sourced from validated scenario data.
 kpis = [
