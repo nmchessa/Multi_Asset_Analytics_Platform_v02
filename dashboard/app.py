@@ -502,6 +502,8 @@ elif page == "Fixed Income":
         "Yield-to-maturity, market-price valuation, modified duration, convexity and DV01 "
         "are therefore not calculated."
     )
+    st.markdown('<div class="section-title">Fixed-Income Return Methodology</div>', unsafe_allow_html=True)
+    st.markdown("- BondByISIN historical observations are treated as clean prices.\n- Accrued interest is added only where it is not already included in the source price.\n- Dirty price = clean price + accrued interest.\n- Coupon cashflows are recognised on payment dates; future coupons are not recognised early.\n- Coupon receipts are reinvested proportionally into the equity sleeve; principal repayments are separate.")
     st.caption(
         f"Contractual schedule statuses marked captured, corroborated or verified: "
         f"{schedule_verified} / {bond_count}. This is not a claim that every schedule "
