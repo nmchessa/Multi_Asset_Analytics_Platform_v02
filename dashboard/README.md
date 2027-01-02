@@ -1,6 +1,6 @@
-# Interactive Dashboard — v0.3 preview
+# Interactive Dashboard — v0.4 preview
 
-The Streamlit dashboard is a consolidated-portfolio interface built around the existing Python portfolio-data engine and the dark navy/teal institutional visual system.
+The Streamlit dashboard is the public AETHEL v0.4 research preview, built around the existing Python portfolio-data engine and dark navy/teal institutional visual system. It adds the five principal risk areas, the S&P 500 EUR Net Total Return benchmark convention, and fixed-income cashflow methodology notes while keeping unavailable full-portfolio statistics explicitly unavailable.
 
 ## Workspaces
 
